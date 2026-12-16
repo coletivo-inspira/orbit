@@ -92,7 +92,9 @@ export function HubPreviewCard({
 
       <div className="mt-4 border-t border-marfim/10 pt-3.5">
         <SectionLabel className="mb-2">Selos ativos</SectionLabel>
-        {apps.length ? (
+        {!u.isPublic ? (
+          <p className="text-xs text-marfim-suave">Selos ocultos nesta prévia.</p>
+        ) : apps.length ? (
           <ul className="flex flex-wrap gap-1.5">
             {apps.map((id) => {
               const handle = u.apps[id].handle.trim();

@@ -77,9 +77,7 @@ export function PerfilScreen() {
     const willBeActive = !u.apps[id].active;
     dispatch({ type: "toggleApp", id });
     showToast(
-      willBeActive
-        ? `Selo do ${EXTERNAL_APPS[id].name} ativado na prévia.`
-        : `Selo do ${EXTERNAL_APPS[id].name} ocultado da prévia.`,
+      willBeActive ? `Selo do ${EXTERNAL_APPS[id].name} ativado.` : `Selo do ${EXTERNAL_APPS[id].name} desativado.`,
       willBeActive ? "success" : "info",
     );
   };
@@ -150,8 +148,8 @@ export function PerfilScreen() {
             </span>
           </div>
           <p className="mt-1 text-xs leading-relaxed text-marfim-suave">
-            Ainda não há contas nem link público: tudo o que você muda aqui fica só neste navegador e aparece na prévia
-            do cartão. O Modo Explorar precisa de conexão e ainda não funciona offline.
+            Ainda não há contas nem link público. As alterações ficam só neste navegador. O Modo Explorar precisa de
+            conexão.
           </p>
           <nav aria-label="Seções do Perfil Hub" className="mt-3 flex flex-wrap gap-1.5">
             {sections.map((s) => (
@@ -287,7 +285,11 @@ export function PerfilScreen() {
                                 </span>
                               </div>
                               <div className="text-xs text-marfim-suave">
-                                {appState.active ? "Aparece na prévia" : "Oculto"}
+                                {appState.active
+                                  ? u.isPublic
+                                    ? "Aparece na prévia"
+                                    : "Ativo, mas oculto na prévia privada"
+                                  : "Oculto"}
                               </div>
                             </div>
                           </div>

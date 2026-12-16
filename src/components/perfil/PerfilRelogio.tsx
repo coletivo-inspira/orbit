@@ -45,11 +45,13 @@ export function PerfilRelogio({ children }: { children?: ReactNode }) {
 
         <div className="lg-liquid lg-sheen flex flex-col items-center gap-1.5 rounded-[20px] px-2.5 py-2">
           <div className="flex items-center justify-center gap-1.5">
-            {activeAppIds(u.apps)
-              .slice(0, 5)
-              .map((id) => (
-                <AppTile key={id} appId={id} className="h-6 w-6" iconClassName="h-3.5 w-3.5" />
-              ))}
+            {u.isPublic ? (
+              activeAppIds(u.apps)
+                .slice(0, 5)
+                .map((id) => <AppTile key={id} appId={id} className="h-6 w-6" iconClassName="h-3.5 w-3.5" />)
+            ) : (
+              <span className="text-xs text-marfim-suave">Selos ocultos nesta prévia.</span>
+            )}
           </div>
           <p className="text-[10px] font-semibold text-marfim-suave">
             <strong className="font-extrabold text-white">{PROFILE_VIEWS.length}</strong> visualizações ·{" "}
